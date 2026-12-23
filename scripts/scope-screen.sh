@@ -34,7 +34,7 @@ if [ "$1" = "gif" ]; then
 	FILE_PATH="${DIR}/scope-anim.gif"
 	ffmpeg -r 1.5 -i "${DIR}/%01d.png" "$FILE_PATH"
 	echo -e "\n"
-	xclip -selection clipboard -t image/png -i ${FILE_PATH}
+	cat ${FILE_PATH} | wl-copy -t image/png
 
 
 else
@@ -43,7 +43,7 @@ else
 		feh ${FILE_PATH}
 		exit
 	else
-		xclip -selection clipboard -t image/png -i ${FILE_PATH}
+		cat ${FILE_PATH} | wl-copy -t image/png
 	fi
 
 fi
